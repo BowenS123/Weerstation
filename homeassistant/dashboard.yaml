@@ -1,0 +1,204 @@
+# "Weerstation" dashboard: built-in cards only, no custom cards needed. Layout: sections view.
+# Usage: Settings > Dashboards > Add dashboard > New dashboard from scratch
+#        > open it > pencil > three dots > Raw configuration editor > replace everything with this file.
+# The entity IDs assume the default names from the firmware (device name "Weerstation").
+# Titles and names are Dutch on purpose: they are what end users see.
+title: Weerstation
+views:
+  # View 1: what a user wants to see at a glance
+  - title: Weer
+    path: weer
+    icon: mdi:weather-partly-rainy
+    type: sections
+    max_columns: 3
+    sections:
+      # Current values
+      - type: grid
+        cards:
+          - type: heading
+            heading: Nu
+            icon: mdi:clock-outline
+          - type: tile
+            entity: sensor.weerstation_windsnelheid
+            name: Wind
+            color: blue
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_windstoot
+            name: Windstoot
+            color: indigo
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_windrichting_kompas
+            name: Richting
+            color: teal
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_neerslag_vandaag
+            name: Regen vandaag
+            color: cyan
+            grid_options:
+              columns: 6
+          - type: gauge
+            entity: sensor.weerstation_windsnelheid
+            name: Windsnelheid (gemiddelde over 60 s)
+            min: 0
+            max: 75
+            needle: true
+            severity:
+              green: 0
+              yellow: 39   # 6 Beaufort
+              red: 62      # 8 Beaufort
+
+      # Wind
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wind
+            icon: mdi:weather-windy
+          - type: history-graph
+            title: Snelheid en windstoten – laatste 24 uur
+            hours_to_show: 24
+            entities:
+              - entity: sensor.weerstation_windsnelheid
+                name: Wind
+              - entity: sensor.weerstation_windstoot
+                name: Windstoot
+          - type: history-graph
+            title: Richting – laatste 24 uur
+            hours_to_show: 24
+            entities:
+              - entity: sensor.weerstation_windrichting_kompas
+                name: Richting
+          - type: statistics-graph
+            title: Wind per uur – laatste 7 dagen
+            period: hour
+            days_to_show: 7
+            chart_type: line
+            stat_types:
+              - mean
+              - max
+            entities:
+              - entity: sensor.weerstation_windsnelheid
+                name: Wind
+              - entity: sensor.weerstation_windstoot
+                name: Windstoot
+
+      # Rain
+      - type: grid
+        cards:
+          - type: heading
+            heading: Neerslag
+            icon: mdi:weather-pouring
+          - type: tile
+            entity: sensor.weerstation_neerslag_vandaag
+            name: Vandaag
+            color: cyan
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_neerslagintensiteit
+            name: Laatste uur
+            color: light-blue
+            grid_options:
+              columns: 6
+          - type: statistics-graph
+            title: Neerslag per uur – vandaag
+            period: hour
+            days_to_show: 1
+            chart_type: bar
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.weerstation_neerslag_totaal
+                name: Neerslag
+          - type: statistics-graph
+            title: Neerslag per dag – laatste 14 dagen
+            period: day
+            days_to_show: 14
+            chart_type: bar
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.weerstation_neerslag_totaal
+                name: Neerslag
+          - type: tile
+            entity: sensor.weerstation_neerslag_totaal
+            name: Totaal sinds ingebruikname
+            color: grey
+
+  # View 2: technical state of the device, for testing and calibration
+  - title: Toestand
+    path: toestand
+    icon: mdi:access-point-network
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Verbinding
+            icon: mdi:wifi
+          - type: tile
+            entity: binary_sensor.weerstation_internet
+            name: Internet
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_uptime
+            name: Uptime
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.weerstation_klok_gesynchroniseerd
+            name: Klok (voor "regen vandaag")
+          - type: gauge
+            entity: sensor.weerstation_wifi_signaal
+            name: Wifi-signaal (beter dan −75 dBm)
+            min: -95
+            max: -40
+            needle: true
+            severity:
+              red: -95
+              yellow: -75
+              green: -65
+          - type: history-graph
+            title: Wifi-signaal – laatste 24 uur
+            hours_to_show: 24
+            entities:
+              - entity: sensor.weerstation_wifi_signaal
+                name: Wifi-signaal
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kalibratie
+            icon: mdi:tune-variant
+          - type: tile
+            entity: sensor.weerstation_windvaan_spanning
+            name: Windvaan spanning
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_windvaan_weerstand
+            name: Windvaan weerstand
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_windrichting
+            name: Richting in graden
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.weerstation_regenmeter_kantelingen
+            name: Kantelingen
+            grid_options:
+              columns: 6
+          - type: history-graph
+            title: Windvaan spanning – laatste uur
+            hours_to_show: 1
+            entities:
+              - entity: sensor.weerstation_windvaan_spanning
+                name: Spanning

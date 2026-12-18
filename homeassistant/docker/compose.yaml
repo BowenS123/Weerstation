@@ -1,0 +1,36 @@
+# Test setup on a PC: Mosquitto (MQTT broker) + Home Assistant.
+# Passwords and data live in Docker volumes, not in this folder (so not on GitHub).
+#
+# 1. Create the MQTT user "weerstation" (asks for a password):
+#      docker compose run --rm mosquitto mosquitto_passwd -c /mosquitto/data/passwd weerstation
+# 2. Start:     docker compose up -d
+# 3. Open:      http://localhost:8123
+# 4. Add the MQTT integration in Home Assistant: broker "mosquitto", port 1883.
+# Stop:         docker compose down   (data is kept)
+name: weerstation
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    restart: unless-stopped
+    ports:
+      - "1883:1883"              # reachable for the ESP32 on the local network
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      TZ: Europe/Brussels
+    ports:
+      - "127.0.0.1:8123:8123"    # this PC only
+    volumes:
+      - homeassistant_config:/config
+
+volumes:
+  mosquitto_data:
+  homeassistant_config:

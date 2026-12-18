@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 880" width="1180" height="880" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1180" height="880" fill="#fff"/>
+<text x="40" y="40" font-size="22" font-weight="700" fill="#222">Weerstation – elektrisch schema (v1)</text>
+<text x="40" y="64" font-size="14" fill="#555">ESP32-DevKit-32E V1.0 (30 pinnen) · HD0202 windvaan, windmeter, regenmeter · alle signalen op 3,3 V</text>
+<rect x="220" y="195" width="50" height="450" fill="#e8f4f2" stroke="#1b6b61" stroke-width="2" rx="4"/>
+<text x="245" y="186" font-size="15" font-weight="700" fill="#1b6b61" text-anchor="middle">J1</text>
+<rect x="30" y="202" width="100" height="54" rx="4" fill="#fff" stroke="#1b6b61" stroke-width="2"/><text x="80" y="234" font-size="13" font-weight="700" fill="#1b6b61" text-anchor="middle">windvaan</text>
+<line x1="130" y1="220" x2="220" y2="220" stroke="#222" stroke-width="2"/>
+<line x1="130" y1="244" x2="190" y2="244" stroke="#222" stroke-width="2"/>
+<line x1="190" y1="244" x2="190" y2="606" stroke="#222" stroke-width="2"/>
+<rect x="30" y="402" width="100" height="54" rx="4" fill="#fff" stroke="#1b6b61" stroke-width="2"/><text x="80" y="434" font-size="13" font-weight="700" fill="#1b6b61" text-anchor="middle">windmeter</text>
+<line x1="130" y1="420" x2="220" y2="420" stroke="#222" stroke-width="2"/>
+<line x1="130" y1="444" x2="175" y2="444" stroke="#222" stroke-width="2"/>
+<line x1="175" y1="444" x2="175" y2="606" stroke="#222" stroke-width="2"/>
+<rect x="30" y="522" width="100" height="54" rx="4" fill="#fff" stroke="#1b6b61" stroke-width="2"/><text x="80" y="554" font-size="13" font-weight="700" fill="#1b6b61" text-anchor="middle">regenmeter</text>
+<line x1="130" y1="540" x2="220" y2="540" stroke="#222" stroke-width="2"/>
+<line x1="130" y1="564" x2="160" y2="564" stroke="#222" stroke-width="2"/>
+<line x1="160" y1="564" x2="160" y2="606" stroke="#222" stroke-width="2"/>
+<rect x="148" y="606" width="54" height="28" rx="4" fill="#f4a261" stroke="#9c5a1e" stroke-width="2"/><text x="175" y="625" font-size="12" font-weight="700" fill="#222" text-anchor="middle">Wago</text>
+<line x1="202" y1="620" x2="220" y2="620" stroke="#222" stroke-width="2"/>
+<text x="30" y="186" font-size="12" fill="#555">2 draden per sensor</text>
+<circle cx="270" cy="220" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="262" y="225" font-size="13" font-weight="700" fill="#222" text-anchor="end">3</text>
+<text x="280" y="214" font-size="11" font-weight="400" fill="#555" text-anchor="start">windvaan</text>
+<circle cx="270" cy="420" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="262" y="425" font-size="13" font-weight="700" fill="#222" text-anchor="end">2</text>
+<text x="280" y="414" font-size="11" font-weight="400" fill="#555" text-anchor="start">windmeter</text>
+<circle cx="270" cy="540" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="262" y="545" font-size="13" font-weight="700" fill="#222" text-anchor="end">1</text>
+<text x="280" y="534" font-size="11" font-weight="400" fill="#555" text-anchor="start">regenmeter</text>
+<circle cx="270" cy="620" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="262" y="625" font-size="13" font-weight="700" fill="#222" text-anchor="end">4</text>
+<text x="280" y="614" font-size="11" font-weight="400" fill="#555" text-anchor="start">GND (gemeenschappelijk)</text>
+<rect x="760" y="120" width="220" height="600" fill="#eef2f7" stroke="#1d3557" stroke-width="2.5" rx="6"/>
+<text x="870" y="152" font-size="16" font-weight="700" fill="#1d3557" text-anchor="middle">U1</text>
+<text x="870" y="172" font-size="14" font-weight="600" fill="#1d3557" text-anchor="middle">ESP32-DevKit-32E</text>
+<text x="870" y="190" font-size="12" font-weight="400" fill="#1d3557" text-anchor="middle">(ESP32-WROOM-32E)</text>
+<line x1="740" y1="160" x2="760" y2="160" stroke="#222" stroke-width="2"/>
+<text x="770" y="165" font-size="13" font-weight="700" fill="#222" text-anchor="start">3V3</text>
+<line x1="740" y1="220" x2="760" y2="220" stroke="#222" stroke-width="2"/>
+<text x="770" y="225" font-size="13" font-weight="700" fill="#222" text-anchor="start">D34 (ADC1_CH6)</text>
+<line x1="740" y1="420" x2="760" y2="420" stroke="#222" stroke-width="2"/>
+<text x="770" y="425" font-size="13" font-weight="700" fill="#222" text-anchor="start">D22</text>
+<line x1="740" y1="540" x2="760" y2="540" stroke="#222" stroke-width="2"/>
+<text x="770" y="545" font-size="13" font-weight="700" fill="#222" text-anchor="start">D23</text>
+<line x1="740" y1="680" x2="760" y2="680" stroke="#222" stroke-width="2"/>
+<text x="770" y="685" font-size="13" font-weight="700" fill="#222" text-anchor="start">GND</text>
+<text x="870" y="330" font-size="12" font-weight="400" fill="#555" text-anchor="middle">interne pull-up 45 kΩ</text>
+<text x="870" y="346" font-size="12" font-weight="400" fill="#555" text-anchor="middle">op D22 en D23 (firmware)</text>
+<text x="870" y="380" font-size="12" font-weight="400" fill="#555" text-anchor="middle">ontdendering in software:</text>
+<text x="870" y="396" font-size="12" font-weight="400" fill="#555" text-anchor="middle">D22 5 ms · D23 150 ms</text>
+<line x1="980" y1="600" x2="1010" y2="600" stroke="#222" stroke-width="2"/>
+<text x="988" y="594" font-size="12" font-weight="700" fill="#222" text-anchor="start">USB</text>
+<text x="1015" y="596" font-size="12" font-weight="400" fill="#222" text-anchor="start">5 V in</text>
+<text x="1015" y="612" font-size="11" font-weight="400" fill="#555" text-anchor="start">(regelaar op het</text>
+<text x="1015" y="626" font-size="11" font-weight="400" fill="#555" text-anchor="start">bord → 3V3)</text>
+<line x1="740" y1="160" x2="740" y2="148" stroke="#222" stroke-width="2"/>
+<line x1="728" y1="148" x2="752" y2="148" stroke="#222" stroke-width="2.5"/>
+<text x="740" y="142" font-size="12" font-weight="700" fill="#222" text-anchor="middle">3V3</text>
+<line x1="740" y1="160" x2="740" y2="160" stroke="#222" stroke-width="2"/>
+<line x1="740" y1="680" x2="740" y2="690" stroke="#222" stroke-width="2"/>
+<line x1="728" y1="690" x2="752" y2="690" stroke="#222" stroke-width="2"/>
+<line x1="732" y1="695" x2="748" y2="695" stroke="#222" stroke-width="2"/>
+<line x1="736" y1="700" x2="744" y2="700" stroke="#222" stroke-width="2"/>
+<line x1="270" y1="220" x2="740" y2="220" stroke="#222" stroke-width="2"/>
+<circle cx="400" cy="220" r="4.5" fill="#222"/>
+<circle cx="520" cy="220" r="4.5" fill="#222"/>
+<line x1="400" y1="110" x2="400" y2="140.0" stroke="#222" stroke-width="2"/>
+<line x1="400" y1="190.0" x2="400" y2="220" stroke="#222" stroke-width="2"/>
+<rect x="391" y="140.0" width="18" height="50" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="416" y="162.0" font-size="13" font-weight="700" fill="#222" text-anchor="start">R1</text>
+<text x="416" y="178.0" font-size="12" font-weight="400" fill="#222" text-anchor="start">10 kΩ</text>
+<line x1="400" y1="110" x2="400" y2="98" stroke="#222" stroke-width="2"/>
+<line x1="388" y1="98" x2="412" y2="98" stroke="#222" stroke-width="2.5"/>
+<text x="400" y="92" font-size="12" font-weight="700" fill="#222" text-anchor="middle">3V3</text>
+<line x1="520" y1="220" x2="520" y2="255.0" stroke="#222" stroke-width="2"/>
+<line x1="520" y1="265.0" x2="520" y2="300" stroke="#222" stroke-width="2"/>
+<line x1="506" y1="255.0" x2="534" y2="255.0" stroke="#222" stroke-width="3"/>
+<line x1="506" y1="265.0" x2="534" y2="265.0" stroke="#222" stroke-width="3"/>
+<text x="540" y="257.0" font-size="13" font-weight="700" fill="#222" text-anchor="start">C1</text>
+<text x="540" y="273.0" font-size="12" font-weight="400" fill="#222" text-anchor="start">100 nF</text>
+<line x1="520" y1="300" x2="520" y2="310" stroke="#222" stroke-width="2"/>
+<line x1="508" y1="310" x2="532" y2="310" stroke="#222" stroke-width="2"/>
+<line x1="512" y1="315" x2="528" y2="315" stroke="#222" stroke-width="2"/>
+<line x1="516" y1="320" x2="524" y2="320" stroke="#222" stroke-width="2"/>
+<text x="600" y="210" font-size="12" font-weight="400" fill="#555" text-anchor="middle">windvaan: 212 – 3046 mV</text>
+<line x1="270" y1="420" x2="740" y2="420" stroke="#222" stroke-width="2"/>
+<line x1="270" y1="620" x2="330" y2="620" stroke="#222" stroke-width="2"/>
+<line x1="330" y1="620" x2="330" y2="630" stroke="#222" stroke-width="2"/>
+<line x1="318" y1="630" x2="342" y2="630" stroke="#222" stroke-width="2"/>
+<line x1="322" y1="635" x2="338" y2="635" stroke="#222" stroke-width="2"/>
+<line x1="326" y1="640" x2="334" y2="640" stroke="#222" stroke-width="2"/>
+<line x1="270" y1="540" x2="740" y2="540" stroke="#222" stroke-width="2"/>
+<text x="40" y="812" font-size="13" font-weight="400" fill="#222" text-anchor="start">Windvaan: U = 3,3 V · Rvaan / (Rvaan + 10 kΩ). C1 volgens Espressif-aanbeveling (100 nF + multisampling, 64×).</text>
+<text x="40" y="832" font-size="13" font-weight="400" fill="#222" text-anchor="start">Max. ingangsspanning GPIO = VDD + 0,3 V = 3,6 V (ESP32 datasheet tabel 5-3) → niets op 5 V aansluiten.</text>
+<text x="40" y="856" font-size="13" font-weight="400" fill="#222" text-anchor="start">J1 = 2 klemmen van 2 polen. De Wago verbindt de 3 GND-draden van de sensoren met J1-4. Kruisende lijnen zonder stip zijn niet verbonden.</text>
+</svg>
